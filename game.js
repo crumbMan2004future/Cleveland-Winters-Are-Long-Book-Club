@@ -398,7 +398,7 @@
       '<p>has read the great books of literature for at least <b>' + (save.pizzas * 40) + ' whole minutes</b><br>and has earned</p>' +
       '<p style="font:bold 30px \'Comic Sans MS\',\'Comic Neue\',cursive;color:#cc0000;margin:6px 0">' + save.pizzas + ' WHOLE PIZZA' + (save.pizzas === 1 ? '' : 'S') + '! &#127829;</p>' +
       '<p class="tiny">Redeemable for bragging rights at the next meeting.</p>' +
-      '<p class="sig">Mrs. Kowalski</p><p class="tiny" style="margin:0">Webmaster, ' + today + '</p>' +
+      '<p class="sig">Mr. Clam</p><p class="tiny" style="margin:0">Webmaster, ' + today + '</p>' +
       '<div class="seal">GOLD<br>STAR<br>READER</div>' +
       '<div class="cert-actions"><button class="bevel" data-cert="print">PRINT</button><button class="bevel" data-cert="close">CLOSE</button></div></div>';
     certWrap.hidden = false;

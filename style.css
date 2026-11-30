@@ -144,14 +144,38 @@ hr.rainbow {
 /* book */
 .book-row { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start; }
 .book-row p { margin: 0 0 10px; }
+/* Cover colors come from index.html: --cover, --spine, --cover-ink */
 .pixel-book {
   width: 120px; height: 170px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  background: #7a1f1f; color: #ffe08a; border: 4px solid #000; box-shadow: 6px 6px 0 #000;
-  font-family: 'Press Start 2P', 'Courier New', monospace; image-rendering: pixelated;
+  background: var(--cover, #7a1f1f); color: var(--cover-ink, #ffe08a); border: 4px solid #000; box-shadow: 6px 6px 0 #000;
+  font-family: 'Press Start 2P', 'Courier New', monospace; image-rendering: pixelated; text-align: center;
 }
-.pixel-book::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 6px; background: #4a1010; }
-.pixel-book span { font-size: 13px; }
+.pixel-book::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 6px; background: var(--spine, #4a1010); }
+.pixel-book span { font-size: 13px; line-height: 1.5; }
 .pixel-book small { font-size: 7px; }
+.pixel-book.long span { font-size: 9px; line-height: 1.7; padding-left: 10px; }
+.pixel-book.long small { padding-left: 10px; }
+.pixel-book .waves {
+  position: absolute; left: 14px; right: 0; bottom: 10px; height: 10px;
+  background:
+    radial-gradient(circle at 6px -2px, transparent 6px, var(--cover-ink, #ffe08a) 6px 8px, transparent 8px) 0 0 / 12px 10px repeat-x;
+  opacity: .8;
+}
+.award {
+  position: absolute; top: -24px; right: -12px; z-index: 2; width: 62px; height: 62px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #f2c230 45%, #b8860b);
+  border: 3px dashed #7a5600; color: #3a2600; box-shadow: 3px 3px 0 #000;
+  font: bold 8px/1.15 Arial, sans-serif; transform: rotate(12deg);
+  animation: wobble 2.4s ease-in-out infinite;
+}
+@keyframes wobble { 50% { transform: rotate(-6deg) scale(1.06); } }
+.booker-news {
+  margin: 10px 0; padding: 8px 12px; background: #ffffcc; border: 3px dashed #cc0000;
+  font: bold 16px/1.45 'Comic Sans MS', 'Comic Neue', cursive;
+}
+.booker-news .hot { color: #cc0000; letter-spacing: 1px; }
+.poem-credit { margin: 6px 0 0; font-size: 14px; font-style: italic; text-align: right; }
 .book-title { font: bold 30px 'Comic Sans MS', 'Comic Neue', cursive; color: #000080; }
 .book-author { font-style: italic; }
 .teacher-note {
@@ -318,6 +342,8 @@ canvas.pix { image-rendering: pixelated; image-rendering: crisp-edges; }
   .page { grid-template-columns: 1fr; }
   .sidebar { position: static; order: 2; }
   .book-row { grid-template-columns: 1fr; justify-items: center; }
+  .book-row { margin-top: 18px; }
+  .award { top: -14px; right: -34px; }
   .monitor { padding: 12px 10px 8px; }
   .screen { height: 520px; border-width: 6px; }
   .gs { padding: 10px 10px; }
@@ -327,7 +353,7 @@ canvas.pix { image-rendering: pixelated; image-rendering: crisp-edges; }
   .rtext { font-size: 23px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blink, .new, .press { animation: none; }
+  .blink, .new, .press, .award { animation: none; }
   #snowfall { display: none; }
 }
 @media print {
