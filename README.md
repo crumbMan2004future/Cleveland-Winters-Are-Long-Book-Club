@@ -69,3 +69,20 @@ When the club finishes a book:
 The finished book moves into the Hall of Fame with its dates, gold-star rating, verdict and every note people left. The Reading Notes section switches to the new book. Notes are filed under whichever book was current on the day they were written. Also update the Book of the Month section for the new book.
 
 **Good to know:** new notes take about 5 minutes to appear (that's Google, not you). To remove a note, delete its row in the spreadsheet.
+
+## Voting booth (Hall of Fame) setup, one time
+
+Votes are anonymous and the Hall of Fame score updates on its own about 5 minutes after someone votes.
+
+1. **Make a new Google Form** (forms.google.com → Blank form), named something like "Lake Effect Book Votes", with three questions:
+   - **Book**: Short answer, required
+   - **Rating**: Linear scale, 1 to 5, required
+   - **Voter code**: Short answer, not required (description: "Leave blank. The website fills this in.")
+2. **Settings → Responses:** Collect email addresses = Do not collect. Limit to 1 response = OFF.
+3. **Publish** the form (Responder view: Anyone with the link).
+4. **Responses → Link to Sheets → Create a new spreadsheet.** In the sheet: File → Share → Publish to web → pick "Form Responses 1" and "Comma-separated values (.csv)" → Publish → copy the link.
+5. **Get the pre-filled link:** in the form editor, click the three dots (top right) → **Get pre-filled link**. Type `BOOK` for Book, pick `5` for Rating, type `VOTER` for Voter code → **Get link** → **Copy link**.
+6. **Paste both links into index.html:** search for `EDIT VOTING SETUP`, put the pre-filled link in `data-prefill` and the CSV link in `data-csv`.
+7. **Test it:** vote on a book on the site, then check the spreadsheet. A new row should appear within seconds.
+
+**Good to know:** the website remembers each computer's vote, so voting again from the same computer changes that vote instead of adding a new one. It's an honor system, so if someone stuffs the ballot box, delete the extra rows in the spreadsheet.

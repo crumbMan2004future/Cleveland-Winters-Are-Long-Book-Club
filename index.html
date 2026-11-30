@@ -189,7 +189,17 @@ The eternal note of sadness in.</blockquote>
     <!-- ======================= HALL OF FAME ======================= -->
     <div class="box hall" id="hall">
       <h2>&#127942; HALL OF FAME &#127942;</h2>
-      <p class="center">Every book we've finished, with our <b>final group rating</b> and everybody's notes!</p>
+      <p class="center">Every book we've finished, with our <b>LIVE group rating</b> and everybody's notes! Finished a book? <b>Cast your vote</b>. It's totally anonymous!</p>
+
+      <!-- ======================================================
+           EDIT VOTING SETUP (one time only, see README)
+           Paste ONLY the link, starting with https://
+           data-prefill = your vote form's PRE-FILLED link
+           data-csv     = your vote Sheet's "Publish to web" CSV link
+           ====================================================== -->
+      <div id="votesConfig"
+           data-prefill="https://docs.google.com/forms/d/e/1FAIpQLSeICAt0x9ss6q9OgISlfu1idc7IZe4Q1ffHo31gdvthE4-ANg/viewform?usp=pp_url&amp;entry.816331132=Book&amp;entry.1522668180=5&amp;entry.1831505730=VOTER"
+           data-csv="https://docs.google.com/spreadsheets/d/e/2PACX-1vQvGoDxccmkxGaZJz1vtdV9KYU-JGRSaGmZNAqBc5G9KaULX6bKX2BtCiLnIf44Qw2w4QjCZ4STo38F/pub?gid=2000773506&amp;single=true&amp;output=csv"></div>
 
       <!-- ======================================================
            EDIT BOOK HISTORY & RATINGS  (once a month)
@@ -197,17 +207,17 @@ The eternal note of sadness in.</blockquote>
 
            data-start   = the day we started it (YEAR-MONTH-DAY)
            data-author  = who wrote it
-           data-rating  = our final group rating out of 5
-                          (halves are fine, like 3.5). Leave it
-                          empty "" until we've voted.
+           data-rating  = leave this empty "". The rating now comes
+                          from everybody's votes on the site. Only
+                          fill it in for a book nobody voted on.
            data-verdict = a short one-liner (optional). Don't use
                           double quote marks (") inside it.
 
            WHEN WE FINISH A BOOK:
-             1. Fill in its data-rating (and data-verdict).
-             2. Add the NEXT book as a new line at the top.
-           It moves into the Hall of Fame automatically, and the
-           Reading Notes switch over to the new book.
+             1. Add the NEXT book as a new line at the top.
+             2. (Optional) give the finished book a data-verdict.
+           It moves into the Hall of Fame automatically, voting
+           opens on it, and the Reading Notes switch to the new book.
            ====================================================== -->
       <ul id="bookHistory" hidden>
         <li data-start="2026-11-12" data-author="M. John Harrison" data-rating="" data-verdict="">The End of Everything</li>

@@ -230,6 +230,39 @@ hr.rainbow {
 .verdict { margin: 8px 0 6px !important; padding: 8px 12px; background: #ffffcc; border: 2px dashed #c8a600; font: italic 18px 'Comic Sans MS', 'Comic Neue', cursive; }
 .verdict span { font-style: normal; font-size: 14px; color: #800080; }
 
+/* voting booth (Hall of Fame) */
+.vote-count { font-size: 14px; color: #555; }
+.live {
+  display: inline-block; padding: 1px 5px; margin-left: 2px; vertical-align: 3px;
+  background: #cc0000; color: #fff; font: bold 10px Arial, sans-serif; letter-spacing: 1px;
+  animation: blink 1s steps(2) infinite;
+}
+.poll { border-collapse: collapse; margin: 2px 0 8px; font: 13px Arial, sans-serif; }
+.poll td { padding: 1px 8px 1px 0; vertical-align: middle; }
+.poll-s { color: #8a5a00; white-space: nowrap; }
+.poll-c { color: #555; }
+.bar-wrap { display: block; width: 170px; height: 12px; background: #eee; border: 2px inset #ccc; }
+.bar { display: block; height: 100%; background: linear-gradient(#ffe27a, #e0a800); }
+.ballot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin: 10px 0 8px; padding: 8px 12px; background: #f0f0ff; border: 3px outset #ccccff;
+}
+.ballot-label { font: bold 16px 'Comic Sans MS', 'Comic Neue', cursive; color: #000080; }
+.pick { display: inline-flex; gap: 1px; }
+.pick button {
+  background: none; border: 0; padding: 0 2px; cursor: pointer;
+  font-size: 30px; line-height: 1; color: #c8c8d8; text-shadow: 1px 1px 0 #888;
+}
+.pick button.on, .pick:hover button { color: #ffb300; text-shadow: 1px 1px 0 #8a5a00; }
+.pick button:hover ~ button { color: #c8c8d8; text-shadow: 1px 1px 0 #888; }
+.pick button:focus-visible { outline: 2px dashed #ff00ff; }
+.vote-btn { font-size: 15px; }
+.vote-btn:disabled { color: #808080; cursor: default; }
+.ballot-mine, .ballot-msg { flex-basis: 100%; font-size: 14px; color: #555; }
+.ballot-msg { font: bold 15px 'Comic Sans MS', 'Comic Neue', cursive; color: #008000; }
+.ballot-msg.err { color: #cc0000; }
+.ballot-soon { margin: 8px 0 !important; font-style: italic; color: #555; }
+
 /* members */
 .roster {
   list-style: none; padding: 0; margin: 0;
@@ -339,7 +372,7 @@ canvas.pix { image-rendering: pixelated; image-rendering: crisp-edges; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
-  .page { grid-template-columns: 1fr; }
+  .page { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; order: 2; }
   .book-row { grid-template-columns: 1fr; justify-items: center; }
   .book-row { margin-top: 18px; }
@@ -350,10 +383,12 @@ canvas.pix { image-rendering: pixelated; image-rendering: crisp-edges; }
   .logo { font-size: 22px; }
   .opts { grid-template-columns: 1fr; }
   .gb th { width: 72px; font-size: 15px; }
+  .bar-wrap { width: 110px; }
+  .trophy { grid-template-columns: 54px minmax(0, 1fr); padding: 12px; gap: 12px; }
   .rtext { font-size: 23px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blink, .new, .press, .award { animation: none; }
+  .blink, .new, .press, .award, .live { animation: none; }
   #snowfall { display: none; }
 }
 @media print {
